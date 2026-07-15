@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexCredit ML — Automated Approval & Compliance Portal</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for ML metrics visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-shield-halved brand-icon"></i>
+                <div class="brand-text">
+                    <h1>ApexCredit <span class="accent-text">ML</span></h1>
+                    <p>Automated Credit Risk Portal</p>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="analyst">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Analyst Screener</span>
+                </button>
+                <button class="nav-item" data-tab="compliance">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>Compliance Panel</span>
+                </button>
+                <button class="nav-item" data-tab="customer">
+                    <i class="fa-solid fa-id-card"></i>
+                    <span>Eligibility Check</span>
+                </button>
+                <button class="nav-item" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Model Insights</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span id="backend-status">Connected to Local Engine</span>
+                </div>
+                <p class="footer-version">v1.2.0 • Scikit-Learn Pipeline</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-title">
+                    <h2 id="page-title">Automated Application Screening</h2>
+                    <p id="page-subtitle">Evaluate individual credit applications in real-time using ML classifiers.</p>
+                </div>
+                <div class="header-actions">
+                    <span class="badge wml-badge"><i class="fa-solid fa-cloud"></i> Watson ML Ready</span>
+                </div>
+            </header>
+
+            <!-- Scenario 1: Analyst Screener -->
+            <section id="tab-analyst" class="tab-content active">
+                <div class="grid-2col">
+                    <!-- Form Panel -->
+                    <div class="glass-panel">
+                        <h3 class="panel-title"><i class="fa-solid fa-keyboard"></i> Applicant Financial Profile</h3>
+                        <form id="analyst-form" class="screener-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="analyst-gender">Gender</label>
+                                    <select id="analyst-gender" required>
+                                        <option value="F">Female</option>
+                                        <option value="M">Male</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="analyst-income">Annual Income ($)</label>
+                                    <input type="number" id="analyst-income" value="180000" min="10000" max="2000000" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="analyst-income-type">Income Source</label>
+                                    <select id="analyst-income-type" required>
+                                        <option value="Working">Working / Employed</option>
+                                        <option value="Commercial associate">Commercial Associate</option>
+                                        <option value="Pensioner">Pensioner / Retired</option>
+                                        <option value="State servant">State Servant / Govt</option>
+                                        <option value="Student">Student</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="analyst-education">Education Level</label>
+                                    <select id="analyst-education" required>
+                                        <option value="Higher education">Higher Education / Degree</option>
+                                        <option value="Secondary / secondary special" selected>Secondary / High School</option>
+                                        <option value="Incomplete higher">Incomplete Higher</option>
+                                        <option value="Lower secondary">Lower Secondary</option>
+                                        <option value="Academic degree">Academic Degree (PhD/MD)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="analyst-family-status">Marital Status</label>
+                                    <select id="analyst-family-status" required>
+                                        <option value="Married" selected>Married</option>
+                                        <option value="Single / not married">Single</option>
+                                        <option value="Civil marriage">Civil Union</option>
+                                        <option value="Separated">Separated</option>
+                                        <option value="Widow">Widowed</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="analyst-housing">Housing Arrangement</label>
+                                    <select id="analyst-housing" required>
+                                        <option value="House / apartment" selected>Own House / Apt</option>
+                                        <option value="With parents">Living with Parents</option>
+                                        <option value="Rented apartment">Rented Apartment</option>
+                                        <option value="Municipal apartment">Municipal Housing</option>
+                                        <option value="Office apartment">Office Provided</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="analyst-age">Age (Years)</label>
+                                    <input type="number" id="analyst-age" value="34" min="18" max="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="analyst-employment">Employment Length (Years)</label>
+                                    <input type="number" id="analyst-employment" value="4.5" step="0.1" min="0" max="60" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="analyst-children">Children Count</label>
+                                    <input type="number" id="analyst-children" value="0" min="0" max="10" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="analyst-family-members">Family Size</label>
+                                    <input type="number" id="analyst-family-members" value="2" min="1" max="15" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row checkbox-row">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="analyst-own-car">
+                                    <span class="checkmark"></span>
+                                    Owns a Car
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="analyst-own-realty" checked>
+                                    <span class="checkmark"></span>
+                                    Owns Real Estate
+                                </label>
+                            </div>
+
+                            <div class="form-row checkbox-row">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="analyst-phone">
+                                    <span class="checkmark"></span>
+                                    Has Landline Phone
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="analyst-work-phone">
+                                    <span class="checkmark"></span>
+                                    Has Work Phone
+                                </label>
+                            </div>
+
+                            <div class="form-row checkbox-row">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="analyst-email">
+                                    <span class="checkmark"></span>
+                                    Has Active Email
+                                </label>
+                                <div class="form-group">
+                                    <label for="analyst-occupation">Occupation Class</label>
+                                    <select id="analyst-occupation" required>
+                                        <option value="Core staff" selected>Core Staff</option>
+                                        <option value="Laborers">Laborer / Trade</option>
+                                        <option value="Sales staff">Sales / Retail</option>
+                                        <option value="Managers">Managerial</option>
+                                        <option value="Drivers">Driver / Logistics</option>
+                                        <option value="High skill tech staff">IT / Tech / Engineer</option>
+                                        <option value="Accountants">Financial / Accountant</option>
+                                        <option value="Unknown">Other / Not Listed</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-circle-play"></i> Run Application Screening</button>
+                        </form>
+                    </div>
+
+                    <!-- Evaluation Results -->
+                    <div class="results-column">
+                        <div class="glass-panel result-panel loading-blur" id="analyst-result-card">
+                            <div class="result-placeholder" id="analyst-placeholder">
+                                <i class="fa-solid fa-chart-pie placeholder-icon"></i>
+                                <h4>Screening Results Ready</h4>
+                                <p>Submit the applicant profile to run predictive classification models.</p>
+                            </div>
+                            
+                            <!-- Hidden result elements -->
+                            <div class="result-content hidden" id="analyst-actual-result">
+                                <h3 class="panel-title"><i class="fa-solid fa-receipt"></i> Screening Output</h3>
+                                <div class="decision-box">
+                                    <div class="decision-badge" id="analyst-decision-badge">Approved</div>
+                                    <div class="probability-label">
+                                        Approval Probability: <span class="highlight-text" id="analyst-probability">94.2%</span>
+                                    </div>
+                                </div>
+
+                                <div class="gauge-container">
+                                    <div class="gauge-bar-wrapper">
+                                        <div class="gauge-bar" id="analyst-gauge-bar"></div>
+                                    </div>
+                                    <div class="gauge-labels">
+                                        <span>High Risk (Reject)</span>
+                                        <span>Low Risk (Approve)</span>
+                                    </div>
+                                </div>
+
+                                <div class="analysis-details">
+                                    <div class="detail-row">
+                                        <span>Classification Engine:</span>
+                                        <span class="value-highlight" id="analyst-engine">XGBoost (Active)</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span>Delinquency Score:</span>
+                                        <span class="value-highlight" id="analyst-risk-score">5.8%</span>
+                                    </div>
+                                </div>
+
+                                <div class="risk-factors-section">
+                                    <h4>Risk Factors Identified</h4>
+                                    <ul class="risk-factors-list" id="analyst-risk-factors">
+                                        <!-- Dynamic items -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Guideline Note Card -->
+                        <div class="glass-panel note-panel">
+                            <h3><i class="fa-solid fa-circle-info accent-text"></i> Automated Screening Protocol</h3>
+                            <p>This system maps application features through a trained classification model. The scoring threshold is calibrated to minimize false approvals (credit risk leakage) while maintaining high operational throughput.</p>
+                            <div class="alert alert-info">
+                                <strong>Compliance Standard:</strong> Evaluated profiles are fully logged for audit compatibility.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scenario 2: Compliance Panel -->
+            <section id="tab-compliance" class="tab-content">
+                <div class="grid-2col">
+                    <div class="glass-panel">
+                        <h3 class="panel-title"><i class="fa-solid fa-list-check"></i> High-Risk Compliance Screener</h3>
+                        <p class="panel-description">Compliance officers must scan applications for active or past delinquent records. The feature engineering pipeline resolves payment histories into binary eligibility flags.</p>
+                        
+                        <div class="alert alert-warning">
+                            <i class="fa-solid fa-triangle-exclamation"></i> <strong>Strict Screening Enabled:</strong> Applicants with past-due loan records (30+ days overdue) will be automatically flagged as high risk and ineligible.
+                        </div>
+
+                        <form id="compliance-form" class="screener-form">
+                            <div class="form-group">
+                                <label for="comp-name">Applicant Name Reference</label>
+                                <input type="text" id="comp-name" value="Devon Lane (Simulated Profile)" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="comp-income">Annual Income ($)</label>
+                                    <input type="number" id="comp-income" value="95000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="comp-employed">Employment Length (Years)</label>
+                                    <input type="number" id="comp-employed" value="1.2" step="0.1" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="comp-education">Education Type</label>
+                                    <select id="comp-education">
+                                        <option value="Higher education">Higher Education</option>
+                                        <option value="Secondary / secondary special" selected>Secondary School</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="comp-past-due">Active Past-Due Record Status</label>
+                                    <select id="comp-past-due">
+                                        <option value="Y" selected>Yes (Overdue status '1' - 30-59 days overdue)</option>
+                                        <option value="N">No (Clean payment record status 'C' or '0')</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning btn-block"><i class="fa-solid fa-shield-halved"></i> Run Compliance Verification</button>
+                        </form>
+
+                        <div class="simulated-batch-box mt-4">
+                            <h4><i class="fa-solid fa-server"></i> Batch screening simulation</h4>
+                            <p>Preload or simulate a queue of credit card applications with multi-class past due status codes.</p>
+                            <button type="button" id="btn-load-batch" class="btn btn-secondary btn-sm"><i class="fa-solid fa-rotate"></i> Load Sample Queue</button>
+                        </div>
+                    </div>
+
+                    <!-- Batch Result Screen -->
+                    <div class="glass-panel">
+                        <h3 class="panel-title"><i class="fa-solid fa-shield-virus"></i> Risk & Compliance Audit log</h3>
+                        <div class="table-container">
+                            <table class="data-table" id="compliance-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Applicant Name</th>
+                                        <th>Income</th>
+                                        <th>Payment History</th>
+                                        <th>Risk Label</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Seeded records -->
+                                    <tr class="high-risk-row">
+                                        <td>#5008234</td>
+                                        <td>Devon Lane</td>
+                                        <td>$95,000</td>
+                                        <td><span class="status-pill status-red">30-59d Overdue</span></td>
+                                        <td><span class="badge badge-red">Ineligible</span></td>
+                                        <td><span class="decision-text reject-text">Rejected</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#5001142</td>
+                                        <td>Eleanor Pena</td>
+                                        <td>$240,000</td>
+                                        <td><span class="status-pill status-green">Paid Off</span></td>
+                                        <td><span class="badge badge-green">Compliant</span></td>
+                                        <td><span class="decision-text approve-text">Approved</span></td>
+                                    </tr>
+                                    <tr class="high-risk-row">
+                                        <td>#5009831</td>
+                                        <td>Guy Hawkins</td>
+                                        <td>$110,000</td>
+                                        <td><span class="status-pill status-red">60-89d Overdue</span></td>
+                                        <td><span class="badge badge-red">Ineligible</span></td>
+                                        <td><span class="decision-text reject-text">Rejected</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#5002441</td>
+                                        <td>Jane Cooper</td>
+                                        <td>$155,000</td>
+                                        <td><span class="status-pill status-green">1-29d Delay</span></td>
+                                        <td><span class="badge badge-green">Compliant</span></td>
+                                        <td><span class="decision-text approve-text">Approved</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scenario 4: Customer Self-Service -->
+            <section id="tab-customer" class="tab-content">
+                <div class="max-width-700">
+                    <div class="glass-panel customer-wizard">
+                        <div class="wizard-header">
+                            <div class="wizard-logo">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <h3>Card Eligibility Self-Check</h3>
+                            <p>Verify your approval likelihood instantly before submitting a formal application. This check does not affect your credit score.</p>
+                        </div>
+
+                        <form id="customer-form">
+                            <!-- Step 1 contents -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cust-income">Total Yearly Income ($)</label>
+                                    <input type="number" id="cust-income" value="120000" placeholder="e.g. 85000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cust-employed">Years of Continuous Employment</label>
+                                    <input type="number" id="cust-employed" value="3.5" step="0.1" placeholder="e.g. 2" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cust-education">Highest Education Achieved</label>
+                                    <select id="cust-education">
+                                        <option value="Higher education">Higher Education / University Degree</option>
+                                        <option value="Secondary / secondary special" selected>Secondary School / High School</option>
+                                        <option value="Incomplete higher">Incomplete College/Higher</option>
+                                        <option value="Lower secondary">Lower Secondary School</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cust-age">Your Age (Years)</label>
+                                    <input type="number" id="cust-age" value="28" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cust-housing">Do you own or rent your home?</label>
+                                    <select id="cust-housing">
+                                        <option value="House / apartment" selected>Own Home / Apartment</option>
+                                        <option value="Rented apartment">Renting / Rent Apartment</option>
+                                        <option value="With parents">Living with Parents</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cust-family">Number of Family Members</label>
+                                    <input type="number" id="cust-family" value="1" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row checkbox-row cust-checkboxes mt-4">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="cust-own-car">
+                                    <span class="checkmark"></span>
+                                    I own a personal vehicle
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="cust-own-realty" checked>
+                                    <span class="checkmark"></span>
+                                    I own a property / apartment
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block btn-lg mt-4"><i class="fa-solid fa-magnifying-glass"></i> Calculate My Eligibility</button>
+                        </form>
+
+                        <!-- Self service results (hidden initially) -->
+                        <div class="customer-result-box hidden" id="customer-result">
+                            <hr class="divider">
+                            <div class="customer-result-layout">
+                                <div class="score-circle-wrapper">
+                                    <div class="score-circle">
+                                        <span class="score-number" id="cust-prob-number">82%</span>
+                                        <span class="score-label">Approval Chance</span>
+                                    </div>
+                                </div>
+                                <div class="score-details">
+                                    <h4 id="cust-decision-heading">Excellent Match!</h4>
+                                    <p id="cust-decision-message">Based on your credentials, your application is highly likely to be approved. We recommend proceeding with the application process.</p>
+                                    
+                                    <div class="tips-box">
+                                        <h5><i class="fa-solid fa-lightbulb accent-text"></i> Tips to boost your score:</h5>
+                                        <ul id="cust-tips">
+                                            <li>Maintain current employment length to increase credit stability rating.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scenario 5: Model Dashboard -->
+            <section id="tab-dashboard" class="tab-content">
+                <!-- Top Summary Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon icon-violet">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Best Classifier</p>
+                            <h4 id="dash-best-model">Random Forest</h4>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon icon-green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Model Accuracy</p>
+                            <h4 id="dash-accuracy">87.1%</h4>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon icon-blue">
+                            <i class="fa-solid fa-chart-area"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>ROC-AUC Score</p>
+                            <h4 id="dash-auc">0.908</h4>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon icon-gold">
+                            <i class="fa-solid fa-percent"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>F1-Score</p>
+                            <h4 id="dash-f1">0.778</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid-2col mt-4">
+                    <!-- Chart 1: Model Comparison -->
+                    <div class="glass-panel chart-panel">
+                        <h3>Model Performance Comparison</h3>
+                        <p class="chart-desc">F1-Score, Precision, and Recall scores for all 4 trained classifiers.</p>
+                        <div class="chart-wrapper">
+                            <canvas id="modelComparisonChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Feature Importance -->
+                    <div class="glass-panel chart-panel">
+                        <h3>Top 10 Feature Importances</h3>
+                        <p class="chart-desc">Key factors determining candidate classification weightings.</p>
+                        <div class="chart-wrapper">
+                            <canvas id="featureImportanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2col mt-4">
+                    <!-- Chart 3: Confusion Matrix -->
+                    <div class="glass-panel chart-panel">
+                        <h3>Confusion Matrix (Best Model)</h3>
+                        <p class="chart-desc">Actual vs. predicted class splits on the testing evaluation subset.</p>
+                        <div class="cm-display">
+                            <div class="cm-matrix">
+                                <div class="cm-cell cm-header-cell"></div>
+                                <div class="cm-cell cm-header-cell">Predicted Approved</div>
+                                <div class="cm-cell cm-header-cell">Predicted Rejected</div>
+                                
+                                <div class="cm-cell cm-header-cell cm-side-header">Actual Approved</div>
+                                <div class="cm-cell cm-val-cell cm-tp" id="cm-tn">155<br><span class="cm-desc">True Negative</span></div>
+                                <div class="cm-cell cm-val-cell cm-fp" id="cm-fp">8<br><span class="cm-desc">False Positive</span></div>
+                                
+                                <div class="cm-cell cm-header-cell cm-side-header">Actual Rejected</div>
+                                <div class="cm-cell cm-val-cell cm-fn" id="cm-fn">12<br><span class="cm-desc">False Negative</span></div>
+                                <div class="cm-cell cm-val-cell cm-tp" id="cm-tp">35<br><span class="cm-desc">True Positive</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cloud Deployment details -->
+                    <div class="glass-panel chart-panel">
+                        <h3>IBM Watson Cloud Deployment Pipeline</h3>
+                        <p class="chart-desc">Configuration metadata for REST endpoint deployment in the cloud.</p>
+                        <div class="wml-details-list">
+                            <div class="wml-line">
+                                <span class="wml-key">Target API:</span>
+                                <span class="wml-value">https://us-south.ml.cloud.ibm.com/v4/deployments</span>
+                            </div>
+                            <div class="wml-line">
+                                <span class="wml-key">Model Specification:</span>
+                                <span class="wml-value">runtime-24.1-py3.11</span>
+                            </div>
+                            <div class="wml-line">
+                                <span class="wml-key">WML Client Framework:</span>
+                                <span class="wml-value">scikit-learn 1.3 / xgboost 1.7</span>
+                            </div>
+                            <div class="wml-line">
+                                <span class="wml-key">Cloud Deployment Type:</span>
+                                <span class="wml-value badge wml-online-badge">Online / Real-time</span>
+                            </div>
+                        </div>
+                        <div class="code-preview-box">
+                            <pre><code># Python scoring script snippet:
+payload = {"input_data": [{"fields": [...], "values": [[...]]}]}
+response = client.deployments.score(deployment_id, payload)
+predictions = response['predictions'][0]['values']</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
